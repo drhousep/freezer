@@ -16,10 +16,11 @@ namespace Freezer
         // Declare variable so that it is easier to suspend processes.
         public static void FreezeProcess(Process p)
         {
-            IntPtr handle;
-            handle = p.Handle; // Sets the handle to the processes handle
-            NtSuspendProcess(handle);
-            p.Dispose();
+			using (p) // The using keyword disposes the variable after the program runs the code inside of it
+			{
+	            IntPtr handle = p.Handle; // Sets the handle variable to the processes handle
+	            NtSuspendProcess(handle); // Suspend process using handle
+			}
         }
 
         // Message Spam + Freezing payload
@@ -51,7 +52,7 @@ namespace Freezer
 
         static void Main(string[] args)
         {
-            RegistryKey k = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Freezer\");
+            RegistryKey k = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Freezer\"); // Declare registry key in HKCU\SOFTWARE\Freezer
 
             // Reg checking
 			try
