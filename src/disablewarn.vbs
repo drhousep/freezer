@@ -1,4 +1,6 @@
-teto ' Call teto (sub)routine. yes its named after the chimera girl.
+do 
+	teto ' Forever call teto (sub)routine. yes its named after the chimera girl.
+loop
 
 Sub teto
 	dim s, m, mt, br ' declare some variables. s refers to shell, m is message/inputbox, mt is message text, and br is VbCrLf
@@ -17,10 +19,8 @@ Sub teto
 	
 	If m = "1" then
 		s.RegWrite "HKCU\SOFTWARE\Freezer\disablewarn", "0", "REG_DWORD" 
-		teto
 	elseif m = "2" then
 		s.RegWrite "HKCU\SOFTWARE\Freezer\disablewarn", "1", "REG_DWORD" 
-		teto
 	elseif m = "3" or m = "" then
 		WScript.Quit
 	end If
